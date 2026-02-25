@@ -1,0 +1,31 @@
+# docker-compose.yml
+# ===================
+# This file tells Docker to run PostgreSQL with the pgvector extension.
+# pgvector lets us store and search "embeddings" (number arrays that represent text meaning).
+#
+# HOW TO USE:
+#   docker-compose up -d       (start the database in the background)
+#   docker-compose down        (stop the database)
+#   docker-compose down -v     (stop AND delete all data — use carefully!)
+
+version: "3.8"
+
+services:
+  # PostgreSQL database with pgvector extension pre-installed
+  db:
+    image: pgvector/pgvector:pg16  # Official pgvector image based on Postgres 16
+    container_name: fin_advisor_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: advisor_user        # Database username
+      POSTGRES_PASSWORD: advisor_pass    # Database password (change in production!)
+      POSTGRES_DB: fin_advisor           # Database name
+    ports:
+      - "5432:5432"    # Maps port 5432 on your machine → port 5432 in the container
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # Persist data even if container restarts
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql  # Run setup SQL on first start
+
+# Named volume — Docker manages the storage location
+volumes:
+  pgdata:

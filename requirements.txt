@@ -1,0 +1,33 @@
+# requirements.txt
+# ================
+# Install all of these with: pip install -r requirements.txt
+
+# --- Web Framework ---
+fastapi==0.115.0          # The web framework (handles HTTP requests)
+uvicorn==0.30.6           # The server that runs FastAPI
+python-multipart==0.0.9   # Required for file uploads
+
+# --- Database ---
+sqlalchemy==2.0.35        # ORM — lets us talk to Postgres with Python objects
+psycopg2-binary==2.9.9    # Postgres driver (connects Python ↔ Postgres)
+pgvector==0.3.5           # pgvector support for SQLAlchemy
+asyncpg==0.30.0           # Async Postgres driver for better performance
+
+# --- Document Processing ---
+langchain==0.3.3              # Framework for LLM workflows
+langchain-community==0.3.2    # Community integrations (PDF loaders, etc.)
+langchain-text-splitters==0.3.0  # Smart text chunking
+pypdf==5.0.1                  # PDF text extraction
+python-docx==1.1.2            # Word document support (optional)
+
+# --- Embeddings (runs locally — no API key needed!) ---
+sentence-transformers==3.1.1  # Generates text embeddings locally
+torch==2.4.1                  # Required by sentence-transformers
+
+# --- LLM ---
+anthropic==0.36.0             # Claude API client
+
+# --- Utilities ---
+python-dotenv==1.0.1          # Loads .env file into environment variables
+pydantic==2.9.2               # Data validation (used by FastAPI)
+pydantic-settings==2.5.2      # Settings management

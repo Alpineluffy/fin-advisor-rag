@@ -1,0 +1,43 @@
+PORTFOLIO SUMMARY - JOHN SMITH
+Date: January 15, 2025
+Advisor: Jane Doe, CFP
+
+ACCOUNT OVERVIEW
+Account Type: Individual Brokerage
+Account Value: $1,245,000
+Year-to-Date Return: +8.3%
+Benchmark (S&P 500 YTD): +7.1%
+
+ASSET ALLOCATION
+US Equities: 55% ($684,750)
+International Equities: 15% ($186,750)
+Fixed Income: 20% ($249,000)
+Cash & Equivalents: 5% ($62,250)
+Alternative Investments: 5% ($62,250)
+
+TOP HOLDINGS
+1. Apple Inc (AAPL) - 8.2% of portfolio - $102,090
+2. Microsoft Corp (MSFT) - 7.5% of portfolio - $93,375
+3. Vanguard Total Bond Market ETF (BND) - 12.0% of portfolio - $149,400
+4. iShares MSCI EAFE ETF (EFA) - 10.0% of portfolio - $124,500
+5. NVIDIA Corp (NVDA) - 6.3% of portfolio - $78,435
+6. Amazon.com Inc (AMZN) - 5.1% of portfolio - $63,495
+7. Vanguard S&P 500 ETF (VOO) - 15.0% of portfolio - $186,750
+8. JPMorgan Ultra-Short Income ETF (JPST) - 5.0% of portfolio - $62,250
+9. Blackstone Private Credit Fund - 3.0% of portfolio - $37,350
+10. iShares Gold Trust (IAU) - 2.0% of portfolio - $24,900
+
+RISK ASSESSMENT
+Portfolio Beta: 1.05
+Sharpe Ratio: 1.12
+Maximum Drawdown (12 months): -6.2%
+Concentration Risk: Moderate - Top 3 holdings represent 27.7% of portfolio
+Sector Concentration: Technology sector at 27.1% (above target of 25%)
+
+NOTES
+- Client expressed interest in increasing international exposure
+- Review alternative investment allocation at next quarterly meeting
+- Consider tax-loss harvesting opportunities in international holdings
+- Client's risk tolerance: Moderate-Aggressive
+- Target retirement: 2040
+- Next review date: April 15, 2025

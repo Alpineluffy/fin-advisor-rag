@@ -1,0 +1,11 @@
+ticker,name,shares,purchase_price,current_price,market_value,weight,sector,purchase_date
+AAPL,Apple Inc,450,165.50,226.87,102090,8.2%,Technology,2022-03-15
+MSFT,Microsoft Corp,225,310.00,415.00,93375,7.5%,Technology,2022-06-01
+BND,Vanguard Total Bond Market ETF,2000,72.50,74.70,149400,12.0%,Fixed Income,2023-01-10
+EFA,iShares MSCI EAFE ETF,1600,68.00,77.81,124500,10.0%,International Equity,2022-09-20
+NVDA,NVIDIA Corp,110,450.00,713.05,78435,6.3%,Technology,2023-05-15
+AMZN,Amazon.com Inc,345,155.00,184.04,63495,5.1%,Consumer Discretionary,2023-02-28
+VOO,Vanguard S&P 500 ETF,420,380.00,444.64,186750,15.0%,US Equity Blend,2022-01-05
+JPST,JPMorgan Ultra-Short Income ETF,1250,49.50,49.80,62250,5.0%,Short-Term Bond,2024-01-15
+BCRED,Blackstone Private Credit,375,100.00,99.60,37350,3.0%,Alternative Credit,2023-11-01
+IAU,iShares Gold Trust,550,42.00,45.27,24900,2.0%,Commodities,2023-07-10
