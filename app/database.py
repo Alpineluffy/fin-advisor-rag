@@ -19,7 +19,7 @@ settings = get_settings()
 # echo=True means it will print SQL statements to the console (helpful for learning!)
 engine = create_engine(
     settings.database_url,
-    echo=True,  # Set to False in production to reduce log noise
+    echo=False,
     pool_size=5,        # Keep 5 connections ready
     max_overflow=10,    # Allow up to 10 more under heavy load
 )

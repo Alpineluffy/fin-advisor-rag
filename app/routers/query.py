@@ -58,12 +58,15 @@ def ask_question(
             detail="No relevant documents found. Please upload documents first.",
         )
 
-    # Step 2: Generate answer using Claude with the retrieved context
-    answer = llm_service.generate_answer(
-        question=request.question,
-        context_chunks=retrieved_chunks,
-        task_type="qa",
-    )
+    # Step 2: Generate answer using Gemini with the retrieved context
+    try:
+        answer = llm_service.generate_answer(
+            question=request.question,
+            context_chunks=retrieved_chunks,
+            task_type="qa",
+        )
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
     # Step 3: Format source citations
     sources = [
@@ -85,7 +88,7 @@ def ask_question(
             "num_chunks_retrieved": len(retrieved_chunks),
             "top_similarity_score": retrieved_chunks[0]["similarity_score"] if retrieved_chunks else 0,
             "answer_preview": answer[:200],
-            "model": llm_service.model,
+            "model": llm_service.model_name,
         },
     )
     db.add(audit_log)
@@ -94,7 +97,7 @@ def ask_question(
     return QueryResponse(
         answer=answer,
         sources=sources,
-        model_used=llm_service.model,
+        model_used=llm_service.model_name,
     )
 
 
@@ -114,11 +117,14 @@ def generate_summary(
     if not retrieved_chunks:
         raise HTTPException(status_code=404, detail="No relevant documents found.")
 
-    answer = llm_service.generate_answer(
-        question=request.question,
-        context_chunks=retrieved_chunks,
-        task_type="summary",
-    )
+    try:
+        answer = llm_service.generate_answer(
+            question=request.question,
+            context_chunks=retrieved_chunks,
+            task_type="summary",
+        )
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
     # Audit log
     db.add(AuditLog(action="summary_generation", details={"question": request.question, "client": request.client_name}))
@@ -143,11 +149,14 @@ def generate_risk_note(
     if not retrieved_chunks:
         raise HTTPException(status_code=404, detail="No relevant documents found.")
 
-    answer = llm_service.generate_answer(
-        question=request.question,
-        context_chunks=retrieved_chunks,
-        task_type="risk_note",
-    )
+    try:
+        answer = llm_service.generate_answer(
+            question=request.question,
+            context_chunks=retrieved_chunks,
+            task_type="risk_note",
+        )
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
     db.add(AuditLog(action="risk_note_generation", details={"question": request.question, "client": request.client_name}))
     db.commit()
@@ -171,11 +180,14 @@ def draft_client_email(
     if not retrieved_chunks:
         raise HTTPException(status_code=404, detail="No relevant documents found.")
 
-    answer = llm_service.generate_answer(
-        question=request.question,
-        context_chunks=retrieved_chunks,
-        task_type="client_email",
-    )
+    try:
+        answer = llm_service.generate_answer(
+            question=request.question,
+            context_chunks=retrieved_chunks,
+            task_type="client_email",
+        )
+    except RuntimeError as e:
+        raise HTTPException(status_code=503, detail=str(e))
 
     db.add(AuditLog(action="email_draft", details={"question": request.question, "client": request.client_name}))
     db.commit()

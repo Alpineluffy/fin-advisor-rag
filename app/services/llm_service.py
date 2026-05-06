@@ -1,16 +1,20 @@
-# app/services/llm_service.py
-# Using Ollama (free local LLM) — no API key needed
+import time
+import google.generativeai as genai
+from google.api_core.exceptions import ResourceExhausted, GoogleAPIError
+from app.config import get_settings
 
-import requests as http_requests
+settings = get_settings()
+
+genai.configure(api_key=settings.gemini_api_key)
+
+MODEL_NAME = "gemini-flash-latest"
 
 
 class LLMService:
-    """Generates answers using a local LLM via Ollama."""
+    """Generates answers using Google Gemini."""
 
     def __init__(self):
-        self.model = "llama3.2"
-        self.model_name = "llama3.2"
-        self.base_url = "http://localhost:11434"
+        self.model_name = MODEL_NAME
 
     def generate_answer(
         self,
@@ -23,11 +27,9 @@ class LLMService:
             source = chunk.get("document_filename", "Unknown")
             score = chunk.get("similarity_score", 0)
             context_parts.append(
-                f"[Source {i}: {source} (relevance: {score})]:\n{chunk['content']}"
+                f"[Source {i}: {source} (relevance: {score:.2f})]:\n{chunk['content']}"
             )
         context_string = "\n\n---\n\n".join(context_parts)
-
-        system_prompt = self._get_system_prompt(task_type)
 
         user_message = f"""Here is the relevant context retrieved from client documents:
 
@@ -44,19 +46,26 @@ Important:
 - If the context doesn't contain enough information, say so clearly
 - Cite which source(s) you're drawing from
 """
-
-        response = http_requests.post(
-            f"{self.base_url}/api/generate",
-            json={
-                "model": self.model,
-                "prompt": user_message,
-                "system": system_prompt,
-                "stream": False,
-            },
-            timeout=120,
+        model = genai.GenerativeModel(
+            model_name=MODEL_NAME,
+            system_instruction=self._get_system_prompt(task_type),
         )
-        response.raise_for_status()
-        return response.json()["response"]
+
+        # Retry once on rate limit with a short backoff
+        for attempt in range(2):
+            try:
+                response = model.generate_content(user_message)
+                return response.text
+            except ResourceExhausted as e:
+                if attempt == 0:
+                    time.sleep(15)
+                    continue
+                raise RuntimeError(
+                    "Gemini API rate limit reached. You are on the free tier — "
+                    "please wait a minute and try again, or upgrade to a paid API key."
+                ) from e
+            except GoogleAPIError as e:
+                raise RuntimeError(f"Gemini API error: {str(e)}") from e
 
     def _get_system_prompt(self, task_type: str) -> str:
         prompts = {

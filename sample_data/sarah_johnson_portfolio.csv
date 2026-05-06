@@ -1,0 +1,40 @@
+client_name,advisor,account_type,account_value,risk_profile,last_review
+Sarah Johnson,Michael Torres,Roth IRA + Taxable,875000,Moderate-Aggressive,2026-03-10
+
+ticker,name,shares,purchase_price,current_price,market_value,weight,sector,purchase_date,unrealized_gain_loss,dividend_yield
+VTI,Vanguard Total Stock Market ETF,800,195.00,245.50,196400,22.4%,US Equity Blend,2021-04-12,40400,1.35%
+QQQ,Invesco QQQ Trust,220,340.00,460.00,101200,11.6%,Technology ETF,2021-09-08,26400,0.58%
+GOOGL,Alphabet Inc,180,125.00,172.50,31050,3.5%,Technology,2022-11-15,8550,0.00%
+TSLA,Tesla Inc,300,220.00,185.00,55500,6.3%,Consumer Discretionary,2023-01-20,-10500,0.00%
+AGG,iShares Core US Aggregate Bond ETF,1500,95.00,97.20,145800,16.7%,Fixed Income,2021-06-01,3300,3.20%
+VWO,Vanguard FTSE Emerging Markets ETF,1800,44.00,46.80,84240,9.6%,Emerging Markets,2022-03-30,5040,2.80%
+REALTY,Realty Income Corp,900,58.00,55.20,49680,5.7%,REITs,2022-08-15,-2520,5.80%
+GLD,SPDR Gold Shares ETF,400,175.00,220.00,88000,10.1%,Commodities,2023-04-05,18000,0.00%
+BRK.B,Berkshire Hathaway Class B,350,310.00,385.00,134750,15.4%,Diversified Financials,2021-12-20,26250,0.00%
+VXUS,Vanguard Total International Stock ETF,600,55.00,61.30,36780,4.2%,International Equity,2022-07-19,3780,2.60%
+
+risk_metrics
+beta,0.92
+sharpe_ratio,1.18
+standard_deviation,12.4%
+max_drawdown,-18.7%
+ytd_return,9.3%
+1yr_return,14.2%
+3yr_annualized,11.8%
+
+asset_allocation
+US Equity,37.5%
+International Equity,13.8%
+Fixed Income,16.7%
+REITs,5.7%
+Commodities,10.1%
+Cash,16.2%
+
+advisor_notes
+Sarah is 38 years old with a 25-year investment horizon targeting retirement at 63.
+Primary goal is long-term capital growth with moderate income generation.
+TSLA position is under review — consider trimming if it falls below $170.
+REALTY underperforming; evaluate replacement with O or STAG in next review.
+Client expressed interest in adding international bond exposure in Q3 2026.
+Tax-loss harvesting opportunity on TSLA and REALTY positions for taxable account.
+Next review scheduled: 2026-09-10

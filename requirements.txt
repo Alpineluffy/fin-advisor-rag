@@ -22,10 +22,10 @@ python-docx==1.1.2            # Word document support (optional)
 
 # --- Embeddings (runs locally — no API key needed!) ---
 sentence-transformers==3.1.1  # Generates text embeddings locally
-torch==2.4.1                  # Required by sentence-transformers
+# torch is installed separately in Dockerfile with CPU-only build (saves ~1.8GB)
 
 # --- LLM ---
-anthropic==0.36.0             # Claude API client
+google-generativeai==0.8.3    # Google Gemini API client
 
 # --- Utilities ---
 python-dotenv==1.0.1          # Loads .env file into environment variables

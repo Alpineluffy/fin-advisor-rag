@@ -15,8 +15,10 @@ class Settings(BaseSettings):
     """
 
     # --- API Keys ---
-    anthropic_api_key: str  # Required — app won't start without it
     gemini_api_key: str  # Required — for Google Gemini LLM
+
+    # --- Deployment ---
+    frontend_url: str = ""  # Set to your Render/Vercel frontend URL in production
 
     # --- Database ---
     database_url: str = "postgresql://advisor_user:advisor_pass@localhost:5432/fin_advisor"

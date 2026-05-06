@@ -1,0 +1,36 @@
+databases:
+  - name: fin-advisor-db
+    plan: free
+    postgresMajorVersion: 16
+
+services:
+  - type: web
+    name: fin-advisor-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fin-advisor-db
+          property: connectionString
+      - key: FRONTEND_URL
+        sync: false
+    disk:
+      name: uploads
+      mountPath: /app/uploads
+      sizeGB: 1
+
+  - type: static
+    name: fin-advisor-frontend
+    buildCommand: cd frontend && npm ci && npm run build
+    staticPublishPath: ./frontend/build
+    envVars:
+      - key: REACT_APP_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
