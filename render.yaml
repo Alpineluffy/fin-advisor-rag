@@ -23,8 +23,9 @@ services:
       mountPath: /app/uploads
       sizeGB: 1
 
-  - type: static
+  - type: web
     name: fin-advisor-frontend
+    env: static
     buildCommand: cd frontend && npm ci && npm run build
     staticPublishPath: ./frontend/build
     envVars:
